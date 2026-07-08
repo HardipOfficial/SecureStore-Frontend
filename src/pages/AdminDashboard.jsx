@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
+import API_BASE from '../config/api';
 import {
   Users,
   ShieldAlert,
@@ -64,7 +65,7 @@ const AdminDashboard = () => {
 
   const checkHealth = async () => {
     try {
-      const response = await fetch('/api/health');
+      const response = await fetch(`${API_BASE}/api/health`);
       const result = await response.json();
       if (result.success) {
         setHealthStatus({ ok: true, checked: true });
